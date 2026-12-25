@@ -1,1 +1,2 @@
-THIS IS BLOCK CHAIN FOLDER SETUP AND CREATION DAY ONE OTHER PROJECT REQUIREMENTS WILL BE LISTED IN HERE SOON
+A Solidity project for registering and verifying fictional student certificates
+
