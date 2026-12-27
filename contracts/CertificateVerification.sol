@@ -10,4 +10,22 @@ contract CertificateVerification {
     }
 
     mapping(string => Certificate) public certificates;
+
+    function registerCertificate(
+        string memory _certId,
+        string memory _docHash,
+        string memory _studentRef
+    ) public {
+        require(bytes(_certId).length > 0, "Certificate ID is required");
+        require(bytes(_docHash).length > 0, "Document hash is required");
+        require(bytes(_studentRef).length > 0, "Student reference is required");
+        require(!certificates[_certId].exists, "Certificate already registered");
+
+        certificates[_certId] = Certificate({
+            certId: _certId,
+            docHash: _docHash,
+            studentRef: _studentRef,
+            exists: true
+        });
+    }
 }
