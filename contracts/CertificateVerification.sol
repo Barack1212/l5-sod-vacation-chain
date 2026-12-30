@@ -11,6 +11,8 @@ contract CertificateVerification {
 
     mapping(string => Certificate) public certificates;
 
+    event CertificateRegistered(string certId, string docHash, string studentRef);
+
     function registerCertificate(
         string memory _certId,
         string memory _docHash,
@@ -27,5 +29,7 @@ contract CertificateVerification {
             studentRef: _studentRef,
             exists: true
         });
+
+        emit CertificateRegistered(_certId, _docHash, _studentRef);
     }
 }
