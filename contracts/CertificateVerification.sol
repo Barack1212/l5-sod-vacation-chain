@@ -32,4 +32,9 @@ contract CertificateVerification {
 
         emit CertificateRegistered(_certId, _docHash, _studentRef);
     }
+
+    function verifyCertificate(string memory _certId, string memory _submittedHash) public view returns (bool) {
+        require(certificates[_certId].exists, "Certificate not found");
+        return keccak256(abi.encodePacked(certificates[_certId].docHash)) == keccak256(abi.encodePacked(_submittedHash));
+    }
 }
